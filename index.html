@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173f35">
+
+    <title>Hammad's Website | Personal Study Library</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div class="brand-text">
+                <h2>Hammad's</h2>
+                <span>PERSONAL LIBRARY</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="subjects">
+                <span class="nav-icon">▤</span>
+                All Subjects
+            </button>
+
+            <button class="nav-link" data-page="materials">
+                <span class="nav-icon">▧</span>
+                All Materials
+            </button>
+
+            <button class="nav-link" data-page="favorites">
+                <span class="nav-icon">♡</span>
+                Favorites
+            </button>
+
+        </nav>
+
+        <div class="sidebar-label subjects-label">MY SUBJECTS</div>
+
+        <nav class="subject-navigation" id="sidebarSubjects">
+
+            <button class="nav-link" data-subject="Programming Fundamentals">
+                <span class="subject-dot green"></span>
+                Programming Fundamentals
+            </button>
+
+            <button class="nav-link" data-subject="Computer Networks">
+                <span class="subject-dot blue"></span>
+                Computer Networks
+            </button>
+
+            <button class="nav-link" data-subject="ICT">
+                <span class="subject-dot purple"></span>
+                ICT
+            </button>
+
+            <button class="nav-link" data-subject="English">
+                <span class="subject-dot orange"></span>
+                English
+            </button>
+
+            <button class="nav-link" data-subject="Islamiyat">
+                <span class="subject-dot gold"></span>
+                Islamiyat
+            </button>
+
+            <button class="nav-link" data-subject="Holy Quran">
+                <span class="subject-dot teal"></span>
+                Holy Quran
+            </button>
+
+            <button class="nav-link" data-subject="Math">
+                <span class="subject-dot red"></span>
+                Math
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-link" data-page="other">
+                <span class="nav-icon">▣</span>
+                Other Materials
+            </button>
+
+            <div class="storage-card">
+                <div class="storage-heading">
+                    <span>Local Storage</span>
+                    <span>▤</span>
+                </div>
+
+                <div class="storage-bar">
+                    <div id="storageBar"></div>
+                </div>
+
+                <p id="storageText">Checking storage...</p>
+                <small>Your files stay on this device.</small>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">H</div>
+                <div>
+                    <strong>Hammad</strong>
+                    <span>Personal Workspace</span>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong id="breadcrumbTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="online-indicator">
+                    <span></span>
+                    Personal Library
+                </span>
+
+                <button class="icon-button" id="themeButton" title="Change theme">
+                    ◐
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active" id="dashboardPage">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
+
+                        <h1>Welcome back, Hammad.</h1>
+
+                        <p>
+                            Everything you need to learn, organized in one place.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="uploadButton">
+                        <span>＋</span>
+                        Upload Material
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Subjects</span>
+                            <span class="stat-icon green-bg">▤</span>
+                        </div>
+                        <h2 id="totalSubjects">7</h2>
+                        <p>Your learning categories</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Materials</span>
+                            <span class="stat-icon blue-bg">▧</span>
+                        </div>
+                        <h2 id="totalMaterials">0</h2>
+                        <p>Saved study resources</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Favorites</span>
+                            <span class="stat-icon orange-bg">♡</span>
+                        </div>
+                        <h2 id="totalFavorites">0</h2>
+                        <p>Your important materials</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Storage Used</span>
+                            <span class="stat-icon purple-bg">▣</span>
+                        </div>
+                        <h2 id="storageUsed">0 MB</h2>
+                        <p>On this device</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECTS -->
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Your Subjects</h2>
+                        <p>Choose a subject to explore its study materials.</p>
+                    </div>
+
+                    <button class="text-button" data-page="subjects">
+                        View all →
+                    </button>
+
+                </div>
+
+
+                <div class="subjects-grid" id="subjectsGrid">
+
+                    <article class="subject-card" data-subject="Programming Fundamentals">
+                        <div class="subject-card-top">
+                            <div class="subject-icon programming-icon">&lt;/&gt;</div>
+                            <span class="subject-number">01</span>
+                        </div>
+                        <h3>Programming Fundamentals</h3>
+                        <p>Programming concepts, C++ and practical work.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card" data-subject="Computer Networks">
+                        <div class="subject-card-top">
+                            <div class="subject-icon network-icon">⌘</div>
+                            <span class="subject-number">02</span>
+                        </div>
+                        <h3>Computer Networks</h3>
+                        <p>Networking concepts, protocols and notes.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card" data-subject="ICT">
+                        <div class="subject-card-top">
+                            <div class="subject-icon ict-icon">▣</div>
+                            <span class="subject-number">03</span>
+                        </div>
+                        <h3>ICT</h3>
+                        <p>Information and communication technology.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card" data-subject="English">
+                        <div class="subject-card-top">
+                            <div class="subject-icon english-icon">Aa</div>
+                            <span class="subject-number">04</span>
+                        </div>
+                        <h3>English</h3>
+                        <p>Grammar, writing, vocabulary and lectures.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card" data-subject="Islamiyat">
+                        <div class="subject-card-top">
+                            <div class="subject-icon islamiyat-icon">☾</div>
+                            <span class="subject-number">05</span>
+                        </div>
+                        <h3>Islamiyat</h3>
+                        <p>Islamic studies, lectures and notes.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card" data-subject="Holy Quran">
+                        <div class="subject-card-top">
+                            <div class="subject-icon quran-icon">۞</div>
+                            <span class="subject-number">06</span>
+                        </div>
+                        <h3>Holy Quran</h3>
+                        <p>Quranic studies and learning resources.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card" data-subject="Math">
+                        <div class="subject-card-top">
+                            <div class="subject-icon math-icon">∑</div>
+                            <span class="subject-number">07</span>
+                        </div>
+                        <h3>Math</h3>
+                        <p>Mathematics, formulas and solved problems.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">0 materials</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="subject-card other-card" data-page="other">
+                        <div class="subject-card-top">
+                            <div class="subject-icon other-icon">＋</div>
+                            <span class="subject-number">08</span>
+                        </div>
+                        <h3>Other Materials</h3>
+                        <p>Books, personal documents and extra resources.</p>
+                        <div class="subject-card-footer">
+                            <span class="material-count">Additional resources</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- RECENT MATERIALS -->
+                <div class="section-heading recent-heading">
+
+                    <div>
+                        <h2>Recently Added</h2>
+                        <p>Your latest study materials will appear here.</p>
+                    </div>
+
+                    <button class="text-button" data-page="materials">
+                        View all →
+                    </button>
+
+                </div>
+
+
+                <div class="materials-container">
+
+                    <div class="empty-state" id="recentEmpty">
+
+                        <div class="empty-icon">▤</div>
+
+                        <h3>No materials yet</h3>
+
+                        <p>
+                            Your uploaded study materials will appear here.
+                        </p>
+
+                        <button class="secondary-button" id="emptyUploadButton">
+                            Upload your first material
+                        </button>
+
+                    </div>
+
+                    <div id="recentMaterials" class="materials-list"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBJECTS PAGE -->
+            <section class="page" id="subjectsPage">
+
+                <div class="page-intro">
+                    <div class="eyebrow">YOUR COURSES</div>
+                    <h1>All Subjects</h1>
+                    <p>Browse and manage all your academic subjects.</p>
+                </div>
+
+                <div class="subjects-grid" id="allSubjectsGrid"></div>
+
+            </section>
+
+
+            <!-- ALL MATERIALS PAGE -->
+            <section class="page" id="materialsPage">
+
+                <div class="page-intro">
+                    <div class="eyebrow">YOUR COLLECTION</div>
+                    <h1>All Materials</h1>
+                    <p>Manage all your saved documents and resources.</p>
+                </div>
+
+                <div class="filter-toolbar">
+
+                    <input
+                        type="search"
+                        id="materialSearch"
+                        placeholder="Search materials..."
+                        aria-label="Search materials"
+                    >
+
+                    <select id="subjectFilter">
+                        <option value="all">All Subjects</option>
+                        <option value="Programming Fundamentals">Programming Fundamentals</option>
+                        <option value="Computer Networks">Computer Networks</option>
+                        <option value="ICT">ICT</option>
+                        <option value="English">English</option>
+                        <option value="Islamiyat">Islamiyat</option>
+                        <option value="Holy Quran">Holy Quran</option>
+                        <option value="Math">Math</option>
+                        <option value="Other Materials">Other Materials</option>
+                    </select>
+
+                    <select id="typeFilter">
+                        <option value="all">All File Types</option>
+                        <option value="pdf">PDF</option>
+                        <option value="image">Images</option>
+                        <option value="document">Documents</option>
+                        <option value="presentation">Presentations</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                </div>
+
+                <div class="materials-container">
+
+                    <div class="empty-state" id="materialsEmpty">
+                        <div class="empty-icon">▤</div>
+                        <h3>No materials found</h3>
+                        <p>Upload your first study material to get started.</p>
+                        <button class="secondary-button" id="materialsUploadButton">
+                            Upload Material
+                        </button>
+                    </div>
+
+                    <div id="allMaterialsList" class="materials-list"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FAVORITES PAGE -->
+            <section class="page" id="favoritesPage">
+
+                <div class="page-intro">
+                    <div class="eyebrow">QUICK ACCESS</div>
+                    <h1>Your Favorites</h1>
+                    <p>Keep your most important resources within reach.</p>
+                </div>
+
+                <div class="materials-container">
+                    <div class="empty-state" id="favoritesEmpty">
+                        <div class="empty-icon">♡</div>
+                        <h3>No favorites yet</h3>
+                        <p>Mark important materials as favorites to find them here.</p>
+                    </div>
+
+                    <div id="favoritesList" class="materials-list"></div>
+                </div>
+
+            </section>
+
+
+            <!-- OTHER MATERIALS PAGE -->
+            <section class="page" id="otherPage">
+
+                <div class="page-intro">
+                    <div class="eyebrow">PERSONAL COLLECTION</div>
+                    <h1>Other Materials</h1>
+                    <p>Keep additional books, documents and learning resources here.</p>
+                </div>
+
+                <button class="primary-button other-upload-button" id="otherUploadButton">
+                    ＋ Upload Other Material
+                </button>
+
+                <div class="materials-container">
+                    <div class="empty-state" id="otherEmpty">
+                        <div class="empty-icon">▣</div>
+                        <h3>No additional materials</h3>
+                        <p>Your extra resources will appear here.</p>
+                    </div>
+
+                    <div id="otherMaterialsList" class="materials-list"></div>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>© 2026 Hammad's Website</span>
+            <span>Built for learning. Designed for simplicity.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="uploadModal">
+
+    <div class="upload-modal">
+
+        <div class="modal-header">
+            <div>
+                <div class="eyebrow">PERSONAL LIBRARY</div>
+                <h2>Upload Material</h2>
+                <p>Add a new resource to your collection.</p>
+            </div>
+
+            <button class="close-button" id="closeModal" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+
+        <form id="uploadForm">
+
+            <div class="form-group">
+
+                <label for="materialName">Material Name</label>
+
+                <input
+                    type="text"
+                    id="materialName"
+                    placeholder="e.g. Routing Lecture 01"
+                    required
+                    maxlength="120"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="materialSubject">Select Subject</label>
+
+                <select id="materialSubject" required>
+
+                    <option value="">Choose a subject</option>
+
+                    <option value="Programming Fundamentals">Programming Fundamentals</option>
+                    <option value="Computer Networks">Computer Networks</option>
+                    <option value="ICT">ICT</option>
+                    <option value="English">English</option>
+                    <option value="Islamiyat">Islamiyat</option>
+                    <option value="Holy Quran">Holy Quran</option>
+                    <option value="Math">Math</option>
+                    <option value="Other Materials">Other Materials</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="materialDescription">Description (Optional)</label>
+
+                <textarea
+                    id="materialDescription"
+                    placeholder="Write a short description..."
+                    rows="3"
+                    maxlength="500"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Select File</label>
+
+                <label class="file-drop-zone" for="materialFile">
+
+                    <div class="upload-symbol">↑</div>
+
+                    <strong>Click to select a file</strong>
+
+                    <span>PDF, DOCX, PPTX, images and other files</span>
+
+                    <span id="selectedFileName" class="selected-file-name">
+                        No file selected
+                    </span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="materialFile"
+                    required
+                    hidden
+                >
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="button" class="secondary-button" id="cancelUpload">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button" id="saveMaterialButton">
+                    Save Material
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
